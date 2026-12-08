@@ -1,4 +1,4 @@
-# Simulateur de Circuits RLC & Quadripôles en Cascade (GNU Octave / MATLAB)
+# Simulateur de Circuits RLC & Quadripôles en Cascade (GNU Octave)
 
 Modélisation fréquentielle et temporelle de circuits analogiques linéaires du premier et second ordre, incluant l'analyse de résonance, les régimes d'amortissement et l'effet de charge entre quadripôles passifs.
 
