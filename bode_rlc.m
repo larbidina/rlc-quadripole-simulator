@@ -1,0 +1,13 @@
+clear; clc; close all;
+R = 100; L = 10e-3; C = 100e-9;
+f = logspace(1, 5, 1000); w = 2*pi*f;
+H = 1 ./ (1 - (w.^2)*L*C + 1i*w*R*C);
+gain_dB = 20*log10(abs(H)); phase_deg = angle(H)*180/pi;
+idx_c = find(gain_dB <= -3, 1); fc = f(idx_c);
+figure('Name', 'Bode RLC', 'Position', [100 100 800 500]);
+subplot(2,1,1); semilogx(f, gain_dB, 'b', 'LineWidth', 2); hold on;
+semilogx([10 1e5], [-3 -3], 'k--'); semilogx(fc, -3, 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r');
+grid on; ylabel('Gain (dB)'); title('Diagramme de Bode - Filtre Passe-Bas RLC Serie');
+subplot(2,1,2); semilogx(f, phase_deg, 'b', 'LineWidth', 2);
+grid on; xlabel('Frequence (Hz)'); ylabel('Phase (degres)');
+drawnow; imwrite(getframe(gcf).cdata, 'bode_rlc.png'); close all;

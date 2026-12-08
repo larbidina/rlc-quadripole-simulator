@@ -1,0 +1,11 @@
+clear; clc; close all;
+R = 1000; C = 159e-9; f = logspace(1, 5, 1000); w = 2*pi*f;
+H_ideal = (1 ./ (1 + 1i*w*R*C)).^2;
+Z2 = R + 1./(1i*w*C); Zeq = (Z2 ./ (1i*w*C)) ./ (Z2 + 1./(1i*w*C));
+H_loaded = (Zeq ./ (R + Zeq)) .* (1 ./ (1 + 1i*w*R*C));
+figure('Name', 'Cascade RC', 'Position', [100 100 800 450]);
+semilogx(f, 20*log10(abs(H_ideal)), 'b--', 'LineWidth', 2); hold on;
+semilogx(f, 20*log10(abs(H_loaded)), 'r', 'LineWidth', 2);
+grid on; xlabel('Frequence (Hz)'); ylabel('Gain (dB)'); title('Filtres RC en Cascade : Effet de Charge (Quadripoles)');
+legend({'Avec suiveur (sans charge)', 'Directe (avec effet de charge)'}, 'Location', 'southwest');
+drawnow; imwrite(getframe(gcf).cdata, 'cascade_filters.png'); close all;
